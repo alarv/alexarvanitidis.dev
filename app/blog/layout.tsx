@@ -4,6 +4,7 @@ import { ScrollProgress } from '@/components/ui/scroll-progress'
 import { useEffect, useState } from 'react'
 import Claps from '@/app/blog/components/Claps'
 import RelatedPosts from '@/app/blog/components/RelatedPosts'
+import PostNavigation from '@/app/blog/components/PostNavigation'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
@@ -66,6 +67,7 @@ export default function LayoutBlogPost({
             <div className="my-5">
               <Claps />
             </div>
+            <PostNavigation pathname={pathname} />
             <RelatedPosts pathname={pathname} />
             <div className="my-5">
               <Link

@@ -15,19 +15,30 @@ import {
 
 interface BlogFeedProps {
   page: number
+  showAllLink?: boolean
 }
 
 const PAGE_SIZE = 10
 
-export default function BlogFeed({ page }: BlogFeedProps) {
+export default function BlogFeed({ page, showAllLink = false }: BlogFeedProps) {
   const blogPage = BLOG_POSTS.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
   const totalPages = Math.ceil(BLOG_POSTS.length / PAGE_SIZE)
 
   return (
     <>
-      <Link href="/blog/1">
-        <h3 className="mb-3 text-lg font-medium">Blog</h3>
-      </Link>
+      <div className="mb-3 flex items-baseline justify-between gap-4">
+        <Link href="/blog/1">
+          <h3 className="text-lg font-medium">Blog</h3>
+        </Link>
+        {showAllLink && (
+          <Link
+            href="/blog/1"
+            className="text-sm text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
+          >
+            All posts &rarr;
+          </Link>
+        )}
+      </div>
       <div className="flex flex-col space-y-0">
         <div className="flex flex-col gap-5">
           <div>

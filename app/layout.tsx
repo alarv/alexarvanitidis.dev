@@ -35,7 +35,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className="motion-safe:scroll-smooth"
+    >
       <body
         className={`${geist.variable} ${geistMono.variable} bg-white antialiased md:tracking-tight dark:bg-zinc-950`}
       >

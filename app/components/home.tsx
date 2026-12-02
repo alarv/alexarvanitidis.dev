@@ -141,6 +141,7 @@ export default function Home() {
       </motion.section>
 
       <motion.section
+        id="projects"
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
@@ -170,6 +171,7 @@ export default function Home() {
       </motion.section>
 
       <motion.section
+        id="experience"
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
@@ -217,13 +219,15 @@ export default function Home() {
       </motion.section>
 
       <motion.section
+        id="blog"
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
-        <BlogFeed page={1} />
+        <BlogFeed page={1} showAllLink />
       </motion.section>
 
       <motion.section
+        id="connect"
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
