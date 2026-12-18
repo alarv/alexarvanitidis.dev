@@ -194,7 +194,7 @@ export const BLOG_PAGE_SIZE = 10
 export const BLOG_POSTS: BlogPost[] = [
   {
     title:
-      "Thinking of switching from web development to AI/ML engineering and MLOps? It's 100% worth it",
+      'I left web development for AI/ML engineering and MLOps, and it was 100% worth it',
     description:
       'I moved from a decade of full-stack web development into ML engineering. Here is why the math finally clicked, what the job really feels like, and the two courses I would send you to first.',
     link: '/blog/the-math-the-web-was-missing',
