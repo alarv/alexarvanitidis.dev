@@ -1,0 +1,90 @@
+export const metadata = {
+  title:
+    "Thinking of switching from web development to AI/ML engineering and MLOps? It's 100% worth it",
+  description:
+    'I moved from a decade of full-stack web development into ML engineering. Here is why the math finally clicked, what the job really feels like, and the two courses I would send you to first.',
+}
+
+export const revalidate = 3600 * 24
+
+# Thinking of switching from web development to AI/ML engineering and MLOps? It's 100% worth it
+
+<PublishedOn date={new Date(2026, 11, 18)} />
+
+<Cover
+  src="/blog/the-math-the-web-was-missing/opengraph-image.jpg"
+  alt="A developer standing between two worlds: a tidy grid of web infrastructure on one side and a colourful cloud of probabilities and data on the other"
+  caption=""
+/>
+
+I spent about a decade building web applications. Frontend, backend, APIs, databases, deploys, the occasional 3am incident. I liked it. I was good at it. But something was always missing, and for years I could not name it.
+
+Then, in 2024, I moved into machine learning engineering. It took me a while to understand what had changed. The change was mostly the math, specifically the uncertainty.
+
+## The web is honest in a way data is not
+
+The web has uncertainty, of course. Networks fail, disks fill up, a deploy goes sideways. But the uncertainty is mostly about infrastructure, and infrastructure can be engineered away. Retries, timeouts, idempotency, health checks, better observability. Every fix removes a known class of failure.
+
+At the end of the day, a web request is a fairly honest transaction. You send input, you get output. If something is wrong, there is usually a stack trace with a line number. Tests pass or they fail. The system does what the code says, even when the code says something stupid.
+
+I loved that clarity. I still do. But it is a world where the rules are mostly known. Most of the interesting questions are about implementation: did we build it correctly?
+
+## Data does not play by those rules
+
+Data is a different kind of opponent.
+
+The same model, the same code, the same input can give you a different answer next month, because the world changed around it. User behaviour shifts. A feature gets a new meaning. A population drifts. The model that looked like magic in a notebook quietly becomes wrong in production, and nothing throws an exception.
+
+Or worse: it looks great on your test set because some information leaked from the future into your training data, and you only find out when it meets reality. Or the improvement you are celebrating is noise, and you need a hypothesis test to tell you that before you ship it to a million people.
+
+A unit test cannot answer "is this ranking good?" You write an evaluation instead. You sample. You measure. You compare against a baseline. You ask whether the difference is real or whether you just got lucky with a small test set.
+
+That was the math I had been missing my whole career. Probability, statistics, experiment design, the humble but ruthless question of how much you can actually trust a number. The web taught me to reason about systems. Data taught me to reason about uncertainty.
+
+## What actually changed for me
+
+I became an ML engineer at NTUA in early 2024, and I am now at Kaizen Gaming. The day-to-day is still engineering. Pipelines, services, containers, monitoring, code review. But the centre of gravity moved.
+
+Now I spend time listening to statisticians and data scientists with maths backgrounds talk about A/B tests, distributions, probabilities, and how models actually learn. I read about evaluation and think about what a metric is hiding. I look at a dataset and wonder what is missing from it, not just what is in it. I enjoy this far more than I expected. It feels like the part of my brain that the web kept politely asking to stay quiet finally has a job.
+
+The hard part is balance. It is easy to fall into the maths and spend a month deriving things you will never need. It is just as easy to fall the other way, call `.fit()`, and pray. The job is the middle: understand enough theory to know when a metric is lying to you, and enough engineering to actually ship the thing. I am still working on that balance every week.
+
+## Two courses I would send you to first
+
+If you are a developer and you want the shortest honest path into this field, start here.
+
+### Andrew Ng's Machine Learning Specialization
+
+This is still the entry point I recommend to every engineer who asks. It is built by DeepLearning.AI and Stanford Online, taught by Andrew Ng, and it is the rebuilt, Python-based version of the course that introduced millions of people to the field. Three courses, roughly 95 hours, covering regression and classification, neural networks, decision trees, evaluation, clustering, recommenders, and a taste of reinforcement learning.
+
+The reason it works is the order: intuition first, code second, maths in optional videos. You are not blocked by calculus on day one. It is also still current. As of December 2026 the [Coursera page](https://www.coursera.org/specializations/machine-learning-introduction) shows a 4.9 rating from almost 40,000 reviews and more than 860,000 learners enrolled.
+
+One honest caveat: the labs are guided, and the course will not make you job-ready by itself. It gives you the mental model. You still need your own projects, and you still need to deploy something. But as a foundation, it is hard to beat.
+
+### fast.ai's Practical Deep Learning for Coders
+
+Jeremy Howard is Australian, co-founded fast.ai, and was President and Chief Scientist of Kaggle. He is also one of the people who made transfer learning in NLP mainstream, which is a big part of the road that led to the models we use today.
+
+His course is free, and it teaches top-down. In lesson one you train an image classifier on your own data. By lesson two you deploy it. Only later do you go under the hood and build the training loop yourself. Part 1 is nine lessons of around ninety minutes each, using PyTorch, fastai, and Hugging Face. Part 2 is over thirty hours and ends with implementing Stable Diffusion from scratch.
+
+I have to be straight with you about one thing: the current Part 1 is still the 2022 edition. It has not been re-recorded, and it predates the current LLM tooling. The reason to take it is the fundamentals, which do not rot. Building a training loop by hand, understanding stochastic gradient descent, knowing what is happening underneath `.fit()` — that knowledge outlives every framework and every model release. For a working developer, it is the best free fourteen hours you can spend. There is no certificate, but there is also no fluff.
+
+## The stack I brought with me
+
+Before ML, my days were spent across the whole web stack: backend services and APIs behind AWS load balancers and EKS, frontends in Vue, Angular, and React, mobile apps with Ionic and Flutter. Working across all of them taught me how code is actually written and how it evolves. Layers, contracts, decisions from two years ago becoming the constraints of today, why a rewrite is never just a rewrite. That sense of how software grows and ages transferred to ML more than any framework name. Models are another layer in the same system, another contract that has to keep working as the world changes.
+
+## If you are thinking of switching
+
+Most of what you already know transfers. APIs, testing, CI/CD, containers, cloud, monitoring, and the habit of owning a service end to end are exactly what ML teams are short on. A lot of models die in the last mile, and the last mile is software engineering.
+
+What you add is statistics, evaluation, and data intuition. A maths degree is not required; you need to be curious for a long time and comfortable being wrong in public.
+
+If you have been eyeing a switch, I recommend it. It is the most intellectually alive I have felt in years.
+
+## What keeps me here
+
+I now spend part of every month looking for new data, new implementations, new ways to stay near the front of the field. It is exhausting and it is rewarding. The problems change constantly, and so do I.
+
+The web gave me a craft, and data gave me a question I do not expect to finish answering. That trade has been worth it.
+
+Merry Christmas to everyone reading this, and happy endeavors in the new year. If you make the switch, send me a note. I would love to hear what the math finds for you.

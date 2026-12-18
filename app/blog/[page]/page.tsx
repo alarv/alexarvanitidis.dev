@@ -1,5 +1,7 @@
 import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import BlogFeed from '@/app/blog/components/BlogFeed'
+import { BLOG_PAGE_SIZE, BLOG_POSTS } from '@/app/data'
 
 export const metadata: Metadata = {
   title:
@@ -14,7 +16,11 @@ export default async function Page({
   params: Promise<{ page: string }>
 }) {
   const { page } = await params
-  const pageNum = parseInt(page as string, 10)
+  if (!/^\d+$/.test(page)) notFound()
+
+  const pageNum = Number(page)
+  const totalPages = Math.ceil(BLOG_POSTS.length / BLOG_PAGE_SIZE)
+  if (pageNum < 1 || pageNum > totalPages) notFound()
 
   return (
     <div className="not-prose">

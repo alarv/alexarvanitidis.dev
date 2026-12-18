@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatedBackground } from '@/components/ui/animated-background'
-import { BLOG_POSTS } from '@/app/data'
+import { BLOG_PAGE_SIZE, BLOG_POSTS } from '@/app/data'
 import { formatDistance } from 'date-fns/formatDistance'
 import Link from 'next/link'
 import {
@@ -18,11 +18,12 @@ interface BlogFeedProps {
   showAllLink?: boolean
 }
 
-const PAGE_SIZE = 10
-
 export default function BlogFeed({ page, showAllLink = false }: BlogFeedProps) {
-  const blogPage = BLOG_POSTS.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
-  const totalPages = Math.ceil(BLOG_POSTS.length / PAGE_SIZE)
+  const blogPage = BLOG_POSTS.slice(
+    (page - 1) * BLOG_PAGE_SIZE,
+    page * BLOG_PAGE_SIZE,
+  )
+  const totalPages = Math.ceil(BLOG_POSTS.length / BLOG_PAGE_SIZE)
 
   return (
     <>
